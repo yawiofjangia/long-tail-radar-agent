@@ -2,6 +2,8 @@
 
 **Solana long-tail scout where every number has a receipt** — deterministic scoring, cited due-diligence memos, and a Set-Aside board that publishes rejects with the exact rule that excluded them. **No LLM in the loop.**
 
+**Live demo:** [static recorded demo on GitHub Pages](https://yawiofjangia.github.io/long-tail-radar-agent/demo/) (read-only; live scans need the local server below).
+
 ## 3-minute demo arc
 
 1. Open the board → three lanes: **Survivors / Watch / Set-Asides**.  
@@ -37,12 +39,27 @@ UI shows **Recorded data (captured &lt;date&gt;)** vs **Live CoinGecko data**.
 
 ```bash
 python3 -m radar record-fixtures          # capture live → fixtures/ (new-pool intake)
+python3 -m radar export-static --out docs/demo   # offline scan → static Pages demo
 python3 -m radar memo <MINT>
 python3 -m radar scout --loop --interval 900
 python3 -m radar scout --once --max-age-days 14   # default
 python3 -m radar scout --once --all-ages          # disable age filter
 python3 -m unittest discover -s tests -v
 ```
+
+## Screenshots
+
+![Board — Survivors / Watch / Set-Asides](docs/screenshots/board.png)
+
+Board: three sticky lanes with Set-Aside rules inline.
+
+![Memo — score bars and citation table](docs/screenshots/memo.png)
+
+Memo: score bars plus citation table (`endpoint`, `params`, `as_of`).
+
+![Rubric — hard rules and sticky state](docs/screenshots/rubric.png)
+
+Rubric: published deterministic curves, hard set-asides, sticky promotion.
 
 ## Sample outputs (recorded)
 

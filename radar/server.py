@@ -48,14 +48,43 @@ def _last_scan() -> Dict[str, Any]:
     return {}
 
 
-def _mode_banner(scan: Dict[str, Any]) -> str:
+def _mode_banner(scan: Dict[str, Any], *, force_recorded: bool = False) -> str:
     mode = scan.get("mode") or "unknown"
-    if mode == "offline":
-        cap = scan.get("captured_at") or "unknown date"
+    cap = scan.get("captured_at") or scan.get("as_of") or "unknown date"
+    if force_recorded or mode == "offline":
         return f'<div class="banner offline">Recorded data (captured {cap})</div>'
     if mode == "live":
         return '<div class="banner live">Live CoinGecko data</div>'
     return '<div class="banner">No scan yet — run a live or offline scout</div>'
+
+
+def _static_note() -> str:
+    return (
+        '<div class="static-note">'
+        "Static recorded demo — run locally for live scans"
+        "<code>python3 -m radar scout --once --offline\n"
+        "python3 -m radar serve --port 8765</code>"
+        "</div>"
+    )
+
+
+def _nav_links(static: bool, depth: int = 0) -> Dict[str, str]:
+    if not static:
+        return {"board": "/", "watchlist": "/watchlist", "rubric": "/rubric"}
+    prefix = "../" * depth
+    return {
+        "board": f"{prefix}index.html",
+        "watchlist": f"{prefix}watchlist.html",
+        "rubric": f"{prefix}rubric.html",
+    }
+
+
+def _memo_href(mint: str, *, static: bool, depth: int = 0) -> str:
+    if not static:
+        return f"/memo/{mint}"
+    if depth == 0:
+        return f"memo/{mint}.html"
+    return f"{mint}.html"
 
 
 CSS = """
@@ -174,23 +203,38 @@ footer {
 .panel {
   background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 16px;
 }
-.bar-row { margin: 8px 0; }
+.bar-row { margin: 8px 0; min-width: 0; }
 .bar-label {
-  display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px;
-  margin-bottom: 4px;
+  font-family: var(--mono); font-size: 11px; margin-bottom: 4px; color: var(--muted);
 }
 .bar {
-  height: 8px; background: #1a2330; border-radius: 2px; overflow: hidden;
+  position: relative; height: 18px; background: #1a2330; border-radius: 2px;
+  overflow: hidden; min-width: 0;
 }
 .bar > i {
   display: block; height: 100%; background: linear-gradient(90deg, #2a8f7f, var(--accent));
 }
-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.bar .bar-val {
+  position: absolute; inset: 0 6px 0 6px; display: flex; align-items: center; justify-content: flex-end;
+  font-family: var(--mono); font-size: 10px; color: var(--text); white-space: nowrap;
+  pointer-events: none; text-shadow: 0 0 4px #0b0f14;
+}
+.panel { min-width: 0; overflow: hidden; }
+.table-scroll {
+  overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%;
+  border: 1px solid var(--border); border-radius: 2px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 11px; }
 th, td {
   border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left;
   vertical-align: top; font-family: var(--mono);
 }
-th { color: var(--muted); font-weight: 500; }
+th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+td.params, td.params code {
+  font-size: 10px; word-break: break-all; overflow-wrap: anywhere; max-width: 280px;
+}
+td.endpoint code { word-break: break-all; overflow-wrap: anywhere; }
+td.asof { white-space: nowrap; }
 pre.memo {
   white-space: pre-wrap; font-family: var(--mono); font-size: 12px;
   line-height: 1.45; margin: 0; color: var(--text);
@@ -203,6 +247,13 @@ pre.memo {
 .rubric div {
   border: 1px solid var(--border); background: var(--panel); padding: 8px 10px;
   font-family: var(--mono); font-size: 11px; color: var(--muted);
+}
+.static-note {
+  font-family: var(--mono); font-size: 12px; padding: 10px 12px; margin-bottom: 14px;
+  border: 1px dashed var(--border); border-radius: 4px; color: var(--muted); background: var(--panel);
+}
+.static-note code {
+  display: block; margin-top: 8px; color: var(--accent); white-space: pre-wrap;
 }
 """
 
@@ -288,16 +339,41 @@ document.addEventListener('DOMContentLoaded', () => {
 """
 
 
-def _layout(title: str, body: str, active: str = "board") -> bytes:
+def _layout(
+    title: str,
+    body: str,
+    active: str = "board",
+    *,
+    static: bool = False,
+    depth: int = 0,
+) -> bytes:
+    hrefs = _nav_links(static, depth)
     nav = [
-        ("board", "/", "Board"),
-        ("watchlist", "/watchlist", "Watchlist"),
-        ("rubric", "/rubric", "Rubric"),
+        ("board", hrefs["board"], "Board"),
+        ("watchlist", hrefs["watchlist"], "Watchlist"),
+        ("rubric", hrefs["rubric"], "Rubric"),
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if active == key else ""}">{label}</a>'
         for key, href, label in nav
     )
+    if static:
+        wallet = (
+            '<div class="wallet-box">'
+            '<span style="color:var(--muted);font-family:var(--mono);font-size:11px">'
+            "Read-only static demo — wallet pins need the local server"
+            "</span></div>"
+        )
+        script = ""
+    else:
+        wallet = """
+  <div class="wallet-box">
+    <span id="wallet-status" style="color:var(--muted);font-family:var(--mono);font-size:11px">Wallet disconnected</span>
+    <button type="button" onclick="connectWallet()">Connect Phantom</button>
+    <input id="wallet-input" type="text" placeholder="or paste Solana address"/>
+    <button type="button" onclick="usePastedWallet()">Use address</button>
+  </div>"""
+        script = f"<script>{JS}</script>"
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -310,12 +386,7 @@ def _layout(title: str, body: str, active: str = "board") -> bytes:
 <header>
   <div class="brand">RADAR <span>AGENT</span></div>
   <nav>{nav_html}</nav>
-  <div class="wallet-box">
-    <span id="wallet-status" style="color:var(--muted);font-family:var(--mono);font-size:11px">Wallet disconnected</span>
-    <button type="button" onclick="connectWallet()">Connect Phantom</button>
-    <input id="wallet-input" type="text" placeholder="or paste Solana address"/>
-    <button type="button" onclick="usePastedWallet()">Use address</button>
-  </div>
+  {wallet}
 </header>
 <main>
 {body}
@@ -325,14 +396,20 @@ def _layout(title: str, body: str, active: str = "board") -> bytes:
   Every figure carries a citation. No LLM in the loop.
   Solana long-tail scout — Set-Aside board publishes rejects with the rule that excluded them.
 </footer>
-<script>{JS}</script>
+{script}
 </body>
 </html>
 """
     return html.encode("utf-8")
 
 
-def _token_card(rec: Dict[str, Any], show_unpin: bool = False) -> str:
+def _token_card(
+    rec: Dict[str, Any],
+    show_unpin: bool = False,
+    *,
+    static: bool = False,
+    depth: int = 0,
+) -> str:
     mint = rec.get("mint") or ""
     symbol = rec.get("symbol") or "?"
     score = rec.get("last_score")
@@ -347,30 +424,32 @@ def _token_card(rec: Dict[str, Any], show_unpin: bool = False) -> str:
     elif band == "set_aside":
         rule_html = '<div class="rule">excluded: score_below_50</div>'
     age_html = f'<div class="age">pool age: {age}</div>' if age else '<div class="age">pool age: n/a</div>'
-    pin = (
-        f'<button type="button" onclick="unpinMint(\'{mint}\')">Unpin</button>'
-        if show_unpin
-        else f'<button type="button" onclick="pinMint(\'{mint}\')">Pin</button>'
-    )
+    if static:
+        pin = ""
+    elif show_unpin:
+        pin = f'<div style="margin-top:6px"><button type="button" onclick="unpinMint(\'{mint}\')">Unpin</button></div>'
+    else:
+        pin = f'<div style="margin-top:6px"><button type="button" onclick="pinMint(\'{mint}\')">Pin</button></div>'
     score_s = f"{score:.1f}" if isinstance(score, (int, float)) else "—"
     band_class = f"band-{band}" if band in ("survivor", "watch", "set_aside") else ""
+    href = _memo_href(mint, static=static, depth=depth)
     return f"""
     <div class="card">
-      <div class="sym"><a href="/memo/{mint}">{symbol}</a> <span class="score {band_class}">{score_s}</span></div>
+      <div class="sym"><a href="{href}">{symbol}</a> <span class="score {band_class}">{score_s}</span></div>
       <div class="mint">{mint}</div>
       {age_html}
       <div class="meta">state={state} band={band} passes={rec.get('consecutive_passes', 0)}</div>
       {rule_html}
-      <div style="margin-top:6px">{pin}</div>
+      {pin}
     </div>
     """
 
 
-def render_board() -> bytes:
+def render_board(*, static: bool = False) -> bytes:
     state = CandidateState()
     lanes = state.board_lanes()
     scan = _last_scan()
-    banner = _mode_banner(scan)
+    banner = _mode_banner(scan, force_recorded=static)
     stats = f"""
     <div class="stats">
       <div class="stat"><div class="k">Pools last scan</div><div class="v">{scan.get('pools_raw', '—')}</div></div>
@@ -380,7 +459,10 @@ def render_board() -> bytes:
       <div class="stat"><div class="k">Set-Asides</div><div class="v">{len(lanes['set_asides'])}</div></div>
     </div>
     """
-    controls = """
+    if static:
+        controls = _static_note()
+    else:
+        controls = """
     <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap">
       <button id="scan-btn" class="primary" type="button" onclick="runScan(false)">Run live scan</button>
       <button type="button" onclick="runScan(true)">Run offline scan</button>
@@ -391,7 +473,10 @@ def render_board() -> bytes:
     """
 
     def lane_html(key: str, title: str, hint: str) -> str:
-        cards = "".join(_token_card(r) for r in lanes[key]) or '<div class="empty">Empty</div>'
+        cards = (
+            "".join(_token_card(r, static=static) for r in lanes[key])
+            or '<div class="empty">Empty</div>'
+        )
         return f'<section class="lane {key}"><h2>{title}</h2><div class="hint">{hint}</div>{cards}</section>'
 
     board = (
@@ -406,48 +491,65 @@ def render_board() -> bytes:
         + "</div>"
     )
     body = banner + controls + stats + board
-    return _layout("Board", body, active="board")
+    return _layout("Board", body, active="board", static=static)
 
 
-def render_memo(mint: str) -> bytes:
+def render_memo(mint: str, *, static: bool = False) -> bytes:
     mint = mint.strip()
+    depth = 1 if static else 0
     json_path = MEMOS / f"{mint}.json"
     md_path = MEMOS / f"{mint}.md"
+    hrefs = _nav_links(static, depth)
     if not json_path.is_file():
         body = f'<div class="banner">No memo for <code>{mint}</code>. Run a scan first.</div>'
-        return _layout("Memo", body, active="board")
+        return _layout("Memo", body, active="board", static=static, depth=depth)
 
     payload = json.loads(json_path.read_text(encoding="utf-8"))
     score = payload.get("score") or {}
     claims = payload.get("claims") or []
     mode = payload.get("mode") or "live"
-    banner = (
-        f'<div class="banner offline">Recorded data (captured {payload.get("captured_at")})</div>'
-        if mode == "offline"
-        else '<div class="banner live">Live CoinGecko data</div>'
-    )
+    cap = payload.get("captured_at") or "unknown date"
+    if static or mode == "offline":
+        banner = f'<div class="banner offline">Recorded data (captured {cap})</div>'
+    else:
+        banner = '<div class="banner live">Live CoinGecko data</div>'
+    if static:
+        banner = banner + _static_note()
     subs = score.get("subscores") or {}
     bars = ""
     for name, sub in subs.items():
         s = float(sub.get("score") or 0)
-        pct = int(s * 10)
+        pct = max(0, min(100, int(round(s * 10))))
+        weight_pct = int(float(sub.get("weight", 0)) * 100)
         bars += f"""
         <div class="bar-row">
-          <div class="bar-label"><span>{name}</span><span>{s:.2f}/10 · {int(float(sub.get('weight',0))*100)}%</span></div>
-          <div class="bar"><i style="width:{pct}%"></i></div>
+          <div class="bar-label">{name}</div>
+          <div class="bar">
+            <i style="width:{pct}%"></i>
+            <span class="bar-val">{s:.2f}/10 · {weight_pct}%</span>
+          </div>
         </div>
         """
     rows = ""
     for c in claims:
+        params_s = _escape(json.dumps(c.get("params") or {}, sort_keys=True))
         rows += (
-            f"<tr><td>{c.get('label')}</td><td>{c.get('display')}</td>"
-            f"<td><code>{c.get('endpoint')}</code></td>"
-            f"<td><code>{json.dumps(c.get('params') or {}, sort_keys=True)}</code></td>"
-            f"<td>{c.get('as_of')}</td></tr>"
+            f"<tr><td>{_escape(str(c.get('label') or ''))}</td>"
+            f"<td>{_escape(str(c.get('display') or ''))}</td>"
+            f'<td class="endpoint"><code>{_escape(str(c.get("endpoint") or ""))}</code></td>'
+            f'<td class="params"><code>{params_s}</code></td>'
+            f'<td class="asof">{_escape(str(c.get("as_of") or ""))}</td></tr>'
         )
     md = md_path.read_text(encoding="utf-8") if md_path.is_file() else ""
     hard = score.get("hard_rules") or []
     hard_s = ", ".join(hard) if hard else "none"
+    if static:
+        actions = f'<a class="btn" href="{hrefs["board"]}">← Board</a>'
+    else:
+        actions = (
+            f'<button type="button" onclick="pinMint(\'{mint}\')">Pin to watchlist</button> '
+            f'<a class="btn" href="/">← Board</a>'
+        )
     body = f"""
     {banner}
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
@@ -459,8 +561,7 @@ def render_memo(mint: str) -> bytes:
         <div>Total <span class="score" style="font-size:28px">{score.get('total')}</span>/100</div>
         <div>Band: {score.get('band')} · Hard rules: {hard_s}</div>
         <div style="margin-top:8px">
-          <button type="button" onclick="pinMint('{mint}')">Pin to watchlist</button>
-          <a class="btn" href="/">← Board</a>
+          {actions}
         </div>
       </div>
     </div>
@@ -469,7 +570,7 @@ def render_memo(mint: str) -> bytes:
         <h2 style="font-family:var(--mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)">Score bars</h2>
         {bars}
         <h2 style="font-family:var(--mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-top:18px">Citation table</h2>
-        <div style="overflow:auto">
+        <div class="table-scroll">
           <table>
             <thead><tr><th>Claim</th><th>Value</th><th>Endpoint</th><th>Params</th><th>as_of</th></tr></thead>
             <tbody>{rows}</tbody>
@@ -486,7 +587,13 @@ def render_memo(mint: str) -> bytes:
       Data by <a href="https://www.coingecko.com">CoinGecko</a>.
     </p>
     """
-    return _layout(f"Memo {score.get('symbol')}", body, active="board")
+    return _layout(
+        f"Memo {score.get('symbol')}",
+        body,
+        active="board",
+        static=static,
+        depth=depth,
+    )
 
 
 def _escape(s: str) -> str:
@@ -497,7 +604,31 @@ def _escape(s: str) -> str:
     )
 
 
-def render_watchlist(wallet: Optional[str]) -> bytes:
+def render_watchlist(wallet: Optional[str], *, static: bool = False) -> bytes:
+    if static:
+        scan = _last_scan()
+        body = (
+            _mode_banner(scan, force_recorded=True)
+            + _static_note()
+            + """
+        <div class="panel">
+          <h2 style="font-family:var(--mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)">
+            Watchlist (local server only)
+          </h2>
+          <p style="font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--muted)">
+            This static GitHub Pages demo is <strong style="color:var(--text)">read-only</strong>.
+            Wallet pins (Phantom connect or pasted Solana address) need the local board server —
+            they persist in <code>data/watchlists.json</code> on disk and are not exported here.
+          </p>
+          <p style="font-family:var(--mono);font-size:12px;color:var(--muted)">
+            Quickstart: <code>python3 -m radar scout --once --offline &amp;&amp; python3 -m radar serve --port 8765</code>
+            then open Watchlist after connecting a wallet.
+          </p>
+        </div>
+        """
+        )
+        return _layout("Watchlist", body, active="watchlist", static=True)
+
     lists = _load_watchlists()
     state = CandidateState()
     all_c = state.all_candidates()
@@ -510,7 +641,15 @@ def render_watchlist(wallet: Optional[str]) -> bytes:
     pins = lists.get(wallet) or []
     cards = ""
     for mint in pins:
-        rec = all_c.get(mint) or {"mint": mint, "symbol": mint[:6], "last_score": None, "state": "?", "last_band": "?", "last_hard_rules": [], "consecutive_passes": 0}
+        rec = all_c.get(mint) or {
+            "mint": mint,
+            "symbol": mint[:6],
+            "last_score": None,
+            "state": "?",
+            "last_band": "?",
+            "last_hard_rules": [],
+            "consecutive_passes": 0,
+        }
         cards += _token_card(rec, show_unpin=True)
     if not cards:
         cards = '<div class="empty">No pins yet. Pin survivors/watch tokens from the board.</div>'
@@ -521,7 +660,7 @@ def render_watchlist(wallet: Optional[str]) -> bytes:
     return _layout("Watchlist", body, active="watchlist")
 
 
-def render_rubric() -> bytes:
+def render_rubric(*, static: bool = False) -> bytes:
     from .score import RUBRIC_DOC
 
     curves = "".join(
@@ -530,8 +669,17 @@ def render_rubric() -> bytes:
     )
     rules = "".join(f"<li>{_escape(r)}</li>" for r in RUBRIC_DOC["hard_rules"])
     bands = _escape(RUBRIC_DOC["bands"])
+    scan = _last_scan()
+    parts = []
+    if static:
+        parts.append(_mode_banner(scan, force_recorded=True))
+        parts.append(_static_note())
+    parts.append(
+        '<div class="banner">Published deterministic rubric — no LLM (source: radar.score.RUBRIC_DOC)</div>'
+    )
+    top = "".join(parts)
     body = f"""
-    <div class="banner">Published deterministic rubric — no LLM (source: radar.score.RUBRIC_DOC)</div>
+    {top}
     <div class="rubric">
       {curves}
     </div>
@@ -546,7 +694,49 @@ def render_rubric() -> bytes:
       </p>
     </div>
     """
-    return _layout("Rubric", body, active="rubric")
+    return _layout("Rubric", body, active="rubric", static=static)
+
+
+def export_static(out_dir: Path, *, run_pipeline: bool = True) -> Dict[str, Any]:
+    """Run offline fixtures pipeline (optional) and write a static HTML demo tree."""
+    out_dir = Path(out_dir)
+    summary: Dict[str, Any] = {}
+    if run_pipeline:
+        from .agent import run_scan
+
+        summary = run_scan(offline=True)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    memo_dir = out_dir / "memo"
+    memo_dir.mkdir(parents=True, exist_ok=True)
+
+    written: List[str] = []
+    (out_dir / "index.html").write_bytes(render_board(static=True))
+    written.append("index.html")
+    (out_dir / "rubric.html").write_bytes(render_rubric(static=True))
+    written.append("rubric.html")
+    (out_dir / "watchlist.html").write_bytes(render_watchlist(None, static=True))
+    written.append("watchlist.html")
+
+    memo_count = 0
+    for json_path in sorted(MEMOS.glob("*.json")):
+        mint = json_path.stem
+        rel = f"memo/{mint}.html"
+        (out_dir / rel).write_bytes(render_memo(mint, static=True))
+        written.append(rel)
+        memo_count += 1
+
+    return {
+        "out": str(out_dir),
+        "files_written": len(written),
+        "memo_pages": memo_count,
+        "files": written,
+        "scan": {
+            k: summary[k]
+            for k in ("mode", "captured_at", "scored", "lanes")
+            if k in summary
+        },
+    }
 
 
 class RadarHandler(BaseHTTPRequestHandler):

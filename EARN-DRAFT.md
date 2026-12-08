@@ -6,7 +6,10 @@ Owner submits on the listing page. Do not paste secrets.
    `https://github.com/yawiofjangia/long-tail-radar-agent`
 
 2. **Demo video (≤3 min, public link)**  
-   `https://youtu.be/<PLACEHOLDER>` *(record: Board → Set-Aside rule → Memo citation table → wallet pin)*
+   `https://youtu.be/<PLACEHOLDER>` *(record from VIDEO-SCRIPT.md: Board → Set-Aside rule → Memo citation table → wallet pin)*
+
+   **Live demo (static recorded):** `https://yawiofjangia.github.io/long-tail-radar-agent/demo/`  
+   (GitHub Pages from `/docs`; live scans need the local server.)
 
 3. **Project name and one-line pitch**  
    Radar Agent — a Solana long-tail scout where every number has a receipt: deterministic scoring, cited due-diligence memos, and a Set-Aside board that publishes rejects with the exact rule that excluded them.

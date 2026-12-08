@@ -48,6 +48,21 @@ def main(argv: list[str] | None = None) -> int:
     p_fix.add_argument("--max-age-days", type=float, default=14.0)
     p_fix.add_argument("--all-ages", action="store_true")
 
+    p_export = sub.add_parser(
+        "export-static",
+        help="Offline pipeline + static HTML demo (GitHub Pages)",
+    )
+    p_export.add_argument(
+        "--out",
+        default="docs/demo",
+        help="Output directory (default: docs/demo)",
+    )
+    p_export.add_argument(
+        "--skip-scan",
+        action="store_true",
+        help="Reuse existing memos/state instead of re-running offline scout",
+    )
+
     args = parser.parse_args(argv)
 
     if args.cmd == "scout":
@@ -103,6 +118,20 @@ def main(argv: list[str] | None = None) -> int:
         )
         # Never print secrets — summary has only counts/filenames
         print(json.dumps({k: summary[k] for k in summary if k != "files"} | {"file_count": len(summary.get("files") or [])}, indent=2))
+        return 0
+
+    if args.cmd == "export-static":
+        from .server import export_static
+
+        result = export_static(Path(args.out), run_pipeline=not args.skip_scan)
+        # Never print secrets — export summary is paths/counts only
+        safe = {
+            "out": result.get("out"),
+            "files_written": result.get("files_written"),
+            "memo_pages": result.get("memo_pages"),
+            "scan": result.get("scan"),
+        }
+        print(json.dumps(safe, indent=2))
         return 0
 
     parser.print_help()

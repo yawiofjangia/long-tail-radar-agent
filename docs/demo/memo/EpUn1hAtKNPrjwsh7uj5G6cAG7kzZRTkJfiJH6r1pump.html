@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Memo CELCAT — Radar Agent</title>
+<style>
+:root {
+  --bg: #0b0f14;
+  --panel: #121821;
+  --panel2: #182131;
+  --border: #243044;
+  --text: #d7e0ea;
+  --muted: #8b9bb0;
+  --accent: #3dd6c6;
+  --warn: #e6b84d;
+  --danger: #e06c75;
+  --ok: #7fd99a;
+  --mono: "IBM Plex Mono", "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans); font-size: 14px;
+  min-height: 100%;
+}
+body {
+  background-image:
+    radial-gradient(ellipse at top, #152033 0%, transparent 55%),
+    linear-gradient(180deg, #0b0f14 0%, #0a1018 100%);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  background: rgba(12,16,22,0.9); position: sticky; top: 0; z-index: 10;
+}
+.brand {
+  font-family: var(--mono); font-weight: 700; letter-spacing: 0.04em;
+  font-size: 18px; color: var(--accent);
+}
+.brand span { color: var(--muted); font-weight: 400; }
+nav a {
+  color: var(--muted); margin-right: 14px; font-family: var(--mono); font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+nav a:hover, nav a.active { color: var(--text); }
+.wallet-box {
+  margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+input[type=text] {
+  background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  padding: 6px 10px; border-radius: 4px; font-family: var(--mono); font-size: 12px;
+  min-width: 220px;
+}
+button, .btn {
+  background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+  padding: 6px 12px; border-radius: 4px; font-family: var(--mono); font-size: 12px;
+  cursor: pointer;
+}
+button.primary { border-color: var(--accent); color: var(--accent); }
+button:hover, .btn:hover { background: #1e2a3d; }
+main { padding: 20px; max-width: 1400px; margin: 0 auto; }
+.banner {
+  font-family: var(--mono); font-size: 12px; padding: 8px 12px;
+  border: 1px solid var(--border); border-radius: 4px; margin-bottom: 16px;
+}
+.banner.live { border-color: #2a6b5a; color: var(--ok); background: #0f1f1a; }
+.banner.offline { border-color: #6b5a2a; color: var(--warn); background: #1f1a0f; }
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px; margin-bottom: 18px;
+}
+.stat {
+  background: var(--panel); border: 1px solid var(--border); padding: 12px;
+  border-radius: 4px;
+}
+.stat .k { color: var(--muted); font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+.stat .v { font-family: var(--mono); font-size: 22px; margin-top: 4px; }
+.board {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+@media (max-width: 960px) { .board { grid-template-columns: 1fr; } }
+.lane {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 4px;
+  min-height: 280px; display: flex; flex-direction: column;
+}
+.lane h2 {
+  margin: 0; padding: 10px 12px; font-family: var(--mono); font-size: 13px;
+  letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid var(--border);
+}
+.lane.survivors h2 { color: var(--ok); }
+.lane.watch h2 { color: var(--warn); }
+.lane.set_asides h2 { color: var(--danger); }
+.lane .hint {
+  padding: 6px 12px; color: var(--muted); font-size: 11px; border-bottom: 1px solid var(--border);
+}
+.card {
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
+}
+.card:hover { background: var(--panel2); }
+.card .sym { font-family: var(--mono); font-weight: 600; }
+.card .mint { color: var(--muted); font-family: var(--mono); font-size: 11px; word-break: break-all; }
+.card .meta { margin-top: 4px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.card .rule { color: var(--danger); font-size: 11px; margin-top: 4px; font-family: var(--mono); }
+.card .age { color: var(--accent); font-family: var(--mono); font-size: 11px; margin-top: 2px; }
+.score { color: var(--accent); }
+.score.band-survivor { color: var(--ok); }
+.score.band-watch { color: var(--warn); }
+.score.band-set_aside { color: var(--danger); }
+footer {
+  margin: 28px 20px 40px; color: var(--muted); font-size: 12px;
+  border-top: 1px solid var(--border); padding-top: 14px; max-width: 1400px;
+}
+.memo-wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+@media (max-width: 960px) { .memo-wrap { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 16px;
+}
+.bar-row { margin: 8px 0; min-width: 0; }
+.bar-label {
+  font-family: var(--mono); font-size: 11px; margin-bottom: 4px; color: var(--muted);
+}
+.bar {
+  position: relative; height: 18px; background: #1a2330; border-radius: 2px;
+  overflow: hidden; min-width: 0;
+}
+.bar > i {
+  display: block; height: 100%; background: linear-gradient(90deg, #2a8f7f, var(--accent));
+}
+.bar .bar-val {
+  position: absolute; inset: 0 6px 0 6px; display: flex; align-items: center; justify-content: flex-end;
+  font-family: var(--mono); font-size: 10px; color: var(--text); white-space: nowrap;
+  pointer-events: none; text-shadow: 0 0 4px #0b0f14;
+}
+.panel { min-width: 0; overflow: hidden; }
+.table-scroll {
+  overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%;
+  border: 1px solid var(--border); border-radius: 2px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 11px; }
+th, td {
+  border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left;
+  vertical-align: top; font-family: var(--mono);
+}
+th { color: var(--muted); font-weight: 500; white-space: nowrap; }
+td.params, td.params code {
+  font-size: 10px; word-break: break-all; overflow-wrap: anywhere; max-width: 280px;
+}
+td.endpoint code { word-break: break-all; overflow-wrap: anywhere; }
+td.asof { white-space: nowrap; }
+pre.memo {
+  white-space: pre-wrap; font-family: var(--mono); font-size: 12px;
+  line-height: 1.45; margin: 0; color: var(--text);
+}
+.empty { color: var(--muted); padding: 20px; font-family: var(--mono); font-size: 12px; }
+.rubric {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px; margin: 12px 0 20px;
+}
+.rubric div {
+  border: 1px solid var(--border); background: var(--panel); padding: 8px 10px;
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+}
+.static-note {
+  font-family: var(--mono); font-size: 12px; padding: 10px 12px; margin-bottom: 14px;
+  border: 1px dashed var(--border); border-radius: 4px; color: var(--muted); background: var(--panel);
+}
+.static-note code {
+  display: block; margin-top: 8px; color: var(--accent); white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">RADAR <span>AGENT</span></div>
+  <nav><a href="../index.html" class="active">Board</a><a href="../watchlist.html" class="">Watchlist</a><a href="../rubric.html" class="">Rubric</a></nav>
+  <div class="wallet-box"><span style="color:var(--muted);font-family:var(--mono);font-size:11px">Read-only static demo — wallet pins need the local server</span></div>
+</header>
+<main>
+
+    <div class="banner offline">Recorded data (captured 2026-12-08T01:58:13Z)</div><div class="static-note">Static recorded demo — run locally for live scans<code>python3 -m radar scout --once --offline
+python3 -m radar serve --port 8765</code></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+      <div>
+        <div class="brand" style="font-size:22px">CELCAT <span>Check Engine Cat</span></div>
+        <div class="mint" style="font-family:var(--mono);color:var(--muted)">EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump</div>
+      </div>
+      <div style="font-family:var(--mono)">
+        <div>Total <span class="score" style="font-size:28px">32.06</span>/100</div>
+        <div>Band: set_aside · Hard rules: none</div>
+        <div style="margin-top:8px">
+          <a class="btn" href="../index.html">← Board</a>
+        </div>
+      </div>
+    </div>
+    <div class="memo-wrap">
+      <div class="panel">
+        <h2 style="font-family:var(--mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)">Score bars</h2>
+        
+        <div class="bar-row">
+          <div class="bar-label">authority_safety</div>
+          <div class="bar">
+            <i style="width:80%"></i>
+            <span class="bar-val">8.00/10 · 20%</span>
+          </div>
+        </div>
+        
+        <div class="bar-row">
+          <div class="bar-label">holder_dispersion</div>
+          <div class="bar">
+            <i style="width:10%"></i>
+            <span class="bar-val">1.00/10 · 20%</span>
+          </div>
+        </div>
+        
+        <div class="bar-row">
+          <div class="bar-label">liquidity</div>
+          <div class="bar">
+            <i style="width:22%"></i>
+            <span class="bar-val">2.20/10 · 20%</span>
+          </div>
+        </div>
+        
+        <div class="bar-row">
+          <div class="bar-label">momentum</div>
+          <div class="bar">
+            <i style="width:2%"></i>
+            <span class="bar-val">0.16/10 · 10%</span>
+          </div>
+        </div>
+        
+        <div class="bar-row">
+          <div class="bar-label">pool_maturity</div>
+          <div class="bar">
+            <i style="width:15%"></i>
+            <span class="bar-val">1.50/10 · 10%</span>
+          </div>
+        </div>
+        
+        <div class="bar-row">
+          <div class="bar-label">trade_reality</div>
+          <div class="bar">
+            <i style="width:40%"></i>
+            <span class="bar-val">4.00/10 · 20%</span>
+          </div>
+        </div>
+        
+        <h2 style="font-family:var(--mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-top:18px">Citation table</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Claim</th><th>Value</th><th>Endpoint</th><th>Params</th><th>as_of</th></tr></thead>
+            <tbody><tr><td>Radar total score</td><td>32.06</td><td class="endpoint"><code>radar://score</code></td><td class="params"><code>{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump", "rubric": "v1"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Verdict band</td><td>set_aside</td><td class="endpoint"><code>radar://score</code></td><td class="params"><code>{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Best-pool liquidity (reserve_in_usd)</td><td>5,505.89 USD</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>24h volume (USD)</td><td>105.53 USD</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Unique traders (h24)</td><td>10</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Buys (h24)</td><td>24</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Sells (h24)</td><td>16</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Holder count</td><td>not reported by CoinGecko</td><td class="endpoint"><code>/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info</code></td><td class="params"><code>{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Top-10 non-LP concentration (%)</td><td>not reported by CoinGecko</td><td class="endpoint"><code>/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/top_holders</code></td><td class="params"><code>{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>LP share excluded from concentration (%)</td><td>0%</td><td class="endpoint"><code>/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/top_holders</code></td><td class="params"><code>{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Mint authority</td><td>no</td><td class="endpoint"><code>/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info</code></td><td class="params"><code>{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump", "network": "solana"}</code></td><td class="asof">2026-12-08T01:58:36Z</td></tr><tr><td>Freeze authority</td><td>no</td><td class="endpoint"><code>/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info</code></td><td class="params"><code>{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump", "network": "solana"}</code></td><td class="asof">2026-12-08T01:58:36Z</td></tr><tr><td>Honeypot flag</td><td>unknown</td><td class="endpoint"><code>/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info</code></td><td class="params"><code>{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump", "network": "solana"}</code></td><td class="asof">2026-12-08T01:58:36Z</td></tr><tr><td>CoinGecko/GeckoTerminal gt_score (not Radar's)</td><td>not reported by CoinGecko</td><td class="endpoint"><code>/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info</code></td><td class="params"><code>{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Price change h24 (%)</td><td>322.71%</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Price change h1 (%)</td><td>322.71%</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Best pool created_at</td><td>2026-12-08T01:57:41Z</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>FDV (USD)</td><td>14,025.30 USD</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Subscore: liquidity</td><td>2.20</td><td class="endpoint"><code>radar://score</code></td><td class="params"><code>{"component": "liquidity", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Subscore: trade_reality</td><td>4.00</td><td class="endpoint"><code>radar://score</code></td><td class="params"><code>{"component": "trade_reality", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Subscore: holder_dispersion</td><td>1.00</td><td class="endpoint"><code>radar://score</code></td><td class="params"><code>{"component": "holder_dispersion", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Subscore: authority_safety</td><td>8.00</td><td class="endpoint"><code>radar://score</code></td><td class="params"><code>{"component": "authority_safety", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Subscore: momentum</td><td>0.16</td><td class="endpoint"><code>radar://score</code></td><td class="params"><code>{"component": "momentum", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Subscore: pool_maturity</td><td>1.50</td><td class="endpoint"><code>radar://score</code></td><td class="params"><code>{"component": "pool_maturity", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Cohort percentile: liquidity</td><td>58.00</td><td class="endpoint"><code>radar://score/percentile</code></td><td class="params"><code>{"metric": "liquidity", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Cohort percentile: volume</td><td>18.00</td><td class="endpoint"><code>radar://score/percentile</code></td><td class="params"><code>{"metric": "volume", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr><tr><td>Best pool name</td><td>CELCAT / SOL</td><td class="endpoint"><code>/onchain/pools/megafilter</code></td><td class="params"><code>{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}</code></td><td class="asof">2026-12-08T01:58:13Z</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 style="font-family:var(--mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)">Memo</h2>
+        <pre class="memo"># Radar Memo — CELCAT (`EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump`)
+
+&gt; **Recorded data** (captured 2026-12-08T01:58:13Z). Not a live quote.
+
+**Name:** Check Engine Cat  
+**Symbol:** CELCAT  
+**Network:** solana  
+**No LLM in the loop** — template over cited figures only.
+
+## Verdict
+
+- **Total score:** 32.06 / 100
+- **Band:** set_aside
+- **Hard set-aside rules fired:** none
+- **Sticky state:** SET_ASIDE (consecutive passes: 0)
+
+## Peer context (today's megafilter cohort)
+
+- above median (58th percentile) of today's cohort by liquidity
+- 18th percentile of today's cohort by volume
+
+## Key figures
+
+- **Best-pool liquidity (reserve_in_usd):** 5,505.89 USD
+- **24h volume (USD):** 105.53 USD
+- **Unique traders (h24):** 10
+- **Buys (h24):** 24
+- **Sells (h24):** 16
+- **Holder count:** not reported by CoinGecko
+- **Top-10 non-LP concentration (%):** not reported by CoinGecko
+- **LP share excluded from concentration (%):** 0%
+- **Mint authority:** no
+- **Freeze authority:** no
+- **Honeypot flag:** unknown
+- **CoinGecko/GeckoTerminal gt_score (not Radar's):** not reported by CoinGecko
+- **Price change h24 (%):** 322.71%
+- **Price change h1 (%):** 322.71%
+- **Best pool created_at:** 2026-12-08T01:57:41Z
+- **FDV (USD):** 14,025.30 USD
+
+## Subscore breakdown
+
+| Component | Score (0-10) | Weight | Reasons |
+| --- | ---: | ---: | --- |
+| liquidity | 2.20 | 20% | log-scaled reserve $5,506 |
+| trade_reality | 4.00 | 20% | vol/reserve 0.02 thin activity; 10 unique traders h24 (cohort p34); balanced flow buy_ratio=0.60 |
+| holder_dispersion | 1.00 | 20% | holder concentration not reported; holder count not reported or zero |
+| authority_safety | 8.00 | 20% | mint authority renounced/no; freeze authority renounced/no; honeypot flag unknown/not reported |
+| momentum | 0.16 | 10% | h24 move 322.7% beyond ±100% (−4.3); extreme move on thin liquidity |
+| pool_maturity | 1.50 | 10% | pool age 0.2h — very new, capped |
+
+## Citation table
+
+| Claim | Value | Endpoint | Params | as_of |
+| --- | --- | --- | --- | --- |
+| Radar total score | 32.06 | `radar://score` | `{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump", "rubric": "v1"}` | 2026-12-08T01:58:13Z |
+| Verdict band | set_aside | `radar://score` | `{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Best-pool liquidity (reserve_in_usd) | 5,505.89 USD | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+| 24h volume (USD) | 105.53 USD | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+| Unique traders (h24) | 10 | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+| Buys (h24) | 24 | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+| Sells (h24) | 16 | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+| Holder count | not reported by CoinGecko | `/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info` | `{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Top-10 non-LP concentration (%) | not reported by CoinGecko | `/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/top_holders` | `{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| LP share excluded from concentration (%) | 0% | `/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/top_holders` | `{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Mint authority | no | `/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info` | `{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump", "network": "solana"}` | 2026-12-08T01:58:36Z |
+| Freeze authority | no | `/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info` | `{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump", "network": "solana"}` | 2026-12-08T01:58:36Z |
+| Honeypot flag | unknown | `/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info` | `{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump", "network": "solana"}` | 2026-12-08T01:58:36Z |
+| CoinGecko/GeckoTerminal gt_score (not Radar's) | not reported by CoinGecko | `/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info` | `{"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Price change h24 (%) | 322.71% | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+| Price change h1 (%) | 322.71% | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+| Best pool created_at | 2026-12-08T01:57:41Z | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+| FDV (USD) | 14,025.30 USD | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+| Subscore: liquidity | 2.20 | `radar://score` | `{"component": "liquidity", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Subscore: trade_reality | 4.00 | `radar://score` | `{"component": "trade_reality", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Subscore: holder_dispersion | 1.00 | `radar://score` | `{"component": "holder_dispersion", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Subscore: authority_safety | 8.00 | `radar://score` | `{"component": "authority_safety", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Subscore: momentum | 0.16 | `radar://score` | `{"component": "momentum", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Subscore: pool_maturity | 1.50 | `radar://score` | `{"component": "pool_maturity", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Cohort percentile: liquidity | 58.00 | `radar://score/percentile` | `{"metric": "liquidity", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Cohort percentile: volume | 18.00 | `radar://score/percentile` | `{"metric": "volume", "mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}` | 2026-12-08T01:58:13Z |
+| Best pool name | CELCAT / SOL | `/onchain/pools/megafilter` | `{"derived": {"mint": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump"}, "networks": "solana", "page": 1, "sort": "pool_created_at_desc"}` | 2026-12-08T01:58:13Z |
+
+---
+Data by [CoinGecko](https://www.coingecko.com).
+</pre>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:12px;margin-top:12px">
+      gt_score (if present) is CoinGecko/GeckoTerminal's own score — not Radar's.
+      Data by <a href="https://www.coingecko.com">CoinGecko</a>.
+    </p>
+    
+</main>
+<footer>
+  Data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.
+  Every figure carries a citation. No LLM in the loop.
+  Solana long-tail scout — Set-Aside board publishes rejects with the rule that excluded them.
+</footer>
+
+</body>
+</html>
