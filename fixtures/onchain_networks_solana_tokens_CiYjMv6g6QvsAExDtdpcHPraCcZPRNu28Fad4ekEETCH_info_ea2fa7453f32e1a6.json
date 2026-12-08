@@ -1,0 +1,65 @@
+{
+  "_captured_at": "2026-12-08T01:58:25Z",
+  "_endpoint": "/onchain/networks/solana/tokens/CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH",
+      "banner_image_url": null,
+      "categories": [],
+      "coingecko_coin_id": null,
+      "decimals": 6,
+      "description": null,
+      "developer_address": null,
+      "developer_holding_percentage": null,
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": null,
+      "gt_category_ids": [],
+      "gt_score": 60.259740259740255,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 78.75,
+        "info": 40.0,
+        "pool": 25.714,
+        "transaction": 100.0
+      },
+      "gt_verified": false,
+      "holders": {
+        "count": 3051,
+        "distribution_percentage": {
+          "11_20": "9.5886",
+          "21_40": "11.5",
+          "rest": "48.2328",
+          "top_10": "30.6786"
+        },
+        "last_updated": "2026-12-08T01:57:27Z"
+      },
+      "image": {
+        "large": "https://assets.geckoterminal.com/f4s0oiekg80ls2uhmrkawldxsp1e",
+        "small": "https://assets.geckoterminal.com/yp8dwl6jcx8zka63sgo20jqy4alh",
+        "thumb": "https://assets.geckoterminal.com/1l6ouu1vavwuklkm6912qrmcesiu"
+      },
+      "image_url": "https://assets.geckoterminal.com/f4s0oiekg80ls2uhmrkawldxsp1e",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": true,
+        "completed_at": "2026-12-07T01:03:44.000Z",
+        "graduation_percentage": 100.0,
+        "migrated_destination_pool_address": "GjEKrkpqLEyWAH8spViksbdXsQBJA3tBsihwih4MEbNn"
+      },
+      "mint_authority": null,
+      "name": "Bitcoiner",
+      "symbol": "BITCOINER",
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "websites": [
+        "https://etchy.fun/rune/CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH"
+      ],
+      "zora_url": null
+    },
+    "id": "solana_CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH",
+    "type": "token"
+  }
+}

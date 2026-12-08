@@ -1,0 +1,67 @@
+{
+  "_captured_at": "2026-12-08T01:58:31Z",
+  "_endpoint": "/onchain/networks/solana/tokens/6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump",
+      "banner_image_url": null,
+      "categories": [
+        "Pump Fun"
+      ],
+      "coingecko_coin_id": null,
+      "decimals": 6,
+      "description": "Quantum Safe Bitcoin ($QBTC) \u2014 A futuristic meme project inspired by Bitcoin, security, and the coming quantum era. Built on Solana for speed, community, and explosive potential.",
+      "developer_address": "NMBFHTfhyLWutWYtwz2K9rk9RTbzBMhmtXGvfU5Ha6F",
+      "developer_holding_percentage": "0.12",
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": "no",
+      "gt_category_ids": [
+        "pump-fun"
+      ],
+      "gt_score": 65.03896103896103,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 78.75,
+        "info": 40.0,
+        "pool": 54.286,
+        "transaction": 64.0
+      },
+      "gt_verified": false,
+      "holders": {
+        "count": 1707,
+        "distribution_percentage": {
+          "11_20": "9.4175",
+          "21_40": "11.1106",
+          "rest": "45.6859",
+          "top_10": "33.786"
+        },
+        "last_updated": "2026-12-08T01:57:52Z"
+      },
+      "image": {
+        "large": "https://assets.geckoterminal.com/uw5t6pvwr1xi0l9xmvq88aoyu0ty",
+        "small": "https://assets.geckoterminal.com/3th6lsjo59rxnqld77h9kkbm06yt",
+        "thumb": "https://assets.geckoterminal.com/lgxd2w7e4w9k6g3uvenfhzzwy829"
+      },
+      "image_url": "https://assets.geckoterminal.com/uw5t6pvwr1xi0l9xmvq88aoyu0ty",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": true,
+        "completed_at": "2026-12-06T16:47:42.000Z",
+        "graduation_percentage": 100.0,
+        "migrated_destination_pool_address": "8XCYgR5xjribxgmvmLeGD6xtKXwLHfVE9A9bYcJSQUHa"
+      },
+      "mint_authority": "no",
+      "name": "QUANTUM SAFE BITCOIN",
+      "symbol": "QBTC",
+      "telegram_handle": null,
+      "twitter_handle": "QuantumSafeBTC",
+      "websites": [],
+      "zora_url": null
+    },
+    "id": "solana_6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump",
+    "type": "token"
+  }
+}

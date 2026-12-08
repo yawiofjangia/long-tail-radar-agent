@@ -1,0 +1,19 @@
+# Secrets — never commit
+.coingecko-api-key
+coingecko-api-key
+.env
+*.pem
+
+# Runtime / generated
+state/
+briefs/
+data/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store

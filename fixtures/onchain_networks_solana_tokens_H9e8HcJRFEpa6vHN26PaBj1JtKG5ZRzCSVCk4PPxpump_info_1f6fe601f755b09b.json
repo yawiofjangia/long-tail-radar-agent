@@ -1,0 +1,62 @@
+{
+  "_captured_at": "2026-12-08T01:58:38Z",
+  "_endpoint": "/onchain/networks/solana/tokens/H9e8HcJRFEpa6vHN26PaBj1JtKG5ZRzCSVCk4PPxpump/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "H9e8HcJRFEpa6vHN26PaBj1JtKG5ZRzCSVCk4PPxpump",
+      "banner_image_url": null,
+      "categories": [
+        "Pump Fun"
+      ],
+      "coingecko_coin_id": null,
+      "decimals": 6,
+      "description": null,
+      "developer_address": "KBq7Khw8wt4Vd32audjxDo3xBa9srjQF85hwsK7sPSU",
+      "developer_holding_percentage": "0.0",
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": "no",
+      "gt_category_ids": [
+        "pump-fun"
+      ],
+      "gt_score": null,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 0.0,
+        "info": 0.0,
+        "pool": 0.0,
+        "transaction": 0.0
+      },
+      "gt_verified": false,
+      "holders": {
+        "count": null,
+        "distribution_percentage": null,
+        "last_updated": null
+      },
+      "image": {
+        "large": "https://assets.geckoterminal.com/b6voiy0gjjk7s8q747rrm2sbmobm",
+        "small": "https://assets.geckoterminal.com/kaza89i23akzbp451xrohnu4ml5x",
+        "thumb": "https://assets.geckoterminal.com/v2ut8h1hseze6tqok152lxh8lzqx"
+      },
+      "image_url": "https://assets.geckoterminal.com/b6voiy0gjjk7s8q747rrm2sbmobm",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": false,
+        "completed_at": null,
+        "graduation_percentage": null,
+        "migrated_destination_pool_address": null
+      },
+      "mint_authority": "no",
+      "name": "1 MIILLY",
+      "symbol": "1MILLY",
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "websites": [],
+      "zora_url": null
+    },
+    "id": "solana_H9e8HcJRFEpa6vHN26PaBj1JtKG5ZRzCSVCk4PPxpump",
+    "type": "token"
+  }
+}

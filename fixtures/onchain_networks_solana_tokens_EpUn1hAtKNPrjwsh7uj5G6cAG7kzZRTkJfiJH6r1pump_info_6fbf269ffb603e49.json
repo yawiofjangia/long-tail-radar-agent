@@ -1,0 +1,62 @@
+{
+  "_captured_at": "2026-12-08T01:58:36Z",
+  "_endpoint": "/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump",
+      "banner_image_url": null,
+      "categories": [
+        "Pump Fun"
+      ],
+      "coingecko_coin_id": null,
+      "decimals": 6,
+      "description": "The check-engine light came on. Your mechanic is an orange cat. He\u2019s already judging your last oil change.",
+      "developer_address": "8Jy4gi7k81pkfEjMWhcwBSDvWMApz7ZfNvVUhYFBXYzB",
+      "developer_holding_percentage": "0.0",
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": "no",
+      "gt_category_ids": [
+        "pump-fun"
+      ],
+      "gt_score": null,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 0.0,
+        "info": 0.0,
+        "pool": 0.0,
+        "transaction": 0.0
+      },
+      "gt_verified": false,
+      "holders": {
+        "count": null,
+        "distribution_percentage": null,
+        "last_updated": null
+      },
+      "image": {
+        "large": "https://assets.geckoterminal.com/mtt4chu5a0p9k4xbx2uq18iqotgp",
+        "small": "https://assets.geckoterminal.com/kuzwy7sdw03gd035hdi9pxvvsumm",
+        "thumb": "https://assets.geckoterminal.com/u0mz8nwdh0mez4t8i8w4zygwtb2i"
+      },
+      "image_url": "https://assets.geckoterminal.com/mtt4chu5a0p9k4xbx2uq18iqotgp",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": false,
+        "completed_at": null,
+        "graduation_percentage": null,
+        "migrated_destination_pool_address": null
+      },
+      "mint_authority": "no",
+      "name": "Check Engine Cat",
+      "symbol": "CELCAT",
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "websites": [],
+      "zora_url": null
+    },
+    "id": "solana_EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump",
+    "type": "token"
+  }
+}

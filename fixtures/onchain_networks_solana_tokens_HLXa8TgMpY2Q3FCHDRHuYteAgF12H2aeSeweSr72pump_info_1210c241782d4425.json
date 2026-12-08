@@ -1,0 +1,67 @@
+{
+  "_captured_at": "2026-12-08T01:58:23Z",
+  "_endpoint": "/onchain/networks/solana/tokens/HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump",
+      "banner_image_url": null,
+      "categories": [
+        "Pump Fun"
+      ],
+      "coingecko_coin_id": "suzy",
+      "decimals": 6,
+      "description": "",
+      "developer_address": "Btxty83QiNskbHX5XPMWk9o54SYj9uNpKEKkbCu6gL3q",
+      "developer_holding_percentage": "0.9",
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": "no",
+      "gt_category_ids": [
+        "pump-fun"
+      ],
+      "gt_score": 66.33766233766234,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 72.5,
+        "info": 100.0,
+        "pool": 54.286,
+        "transaction": 64.0
+      },
+      "gt_verified": true,
+      "holders": {
+        "count": 1141,
+        "distribution_percentage": {
+          "11_20": "13.3133",
+          "21_40": "16.4367",
+          "rest": "45.446",
+          "top_10": "24.804"
+        },
+        "last_updated": "2026-12-08T01:58:01Z"
+      },
+      "image": {
+        "large": "https://coin-images.coingecko.com/coins/images/102180566/large/m7sg86cifn4j160j6zjeag93oqmj.?1796652910",
+        "small": "https://coin-images.coingecko.com/coins/images/102180566/small/m7sg86cifn4j160j6zjeag93oqmj.?1796652910",
+        "thumb": "https://coin-images.coingecko.com/coins/images/102180566/thumb/m7sg86cifn4j160j6zjeag93oqmj.?1796652910"
+      },
+      "image_url": "https://coin-images.coingecko.com/coins/images/102180566/large/m7sg86cifn4j160j6zjeag93oqmj.?1796652910",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": true,
+        "completed_at": "2026-12-04T12:30:50.000Z",
+        "graduation_percentage": 100.0,
+        "migrated_destination_pool_address": "8J8PNi7n269rFdxzyWzKDqgdT24tfrz38LBU38okTwWQ"
+      },
+      "mint_authority": "no",
+      "name": "\u0e2b\u0e21\u0e39\u0e0a\u0e32\u0e0b\u0e39",
+      "symbol": "Suzy",
+      "telegram_handle": null,
+      "twitter_handle": "moodengsol/status/2128829081542373574",
+      "websites": [],
+      "zora_url": null
+    },
+    "id": "solana_HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump",
+    "type": "token"
+  }
+}

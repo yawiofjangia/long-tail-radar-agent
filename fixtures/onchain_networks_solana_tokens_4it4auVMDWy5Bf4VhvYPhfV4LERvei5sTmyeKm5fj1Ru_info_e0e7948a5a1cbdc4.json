@@ -1,0 +1,65 @@
+{
+  "_captured_at": "2026-12-08T01:58:27Z",
+  "_endpoint": "/onchain/networks/solana/tokens/4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru",
+      "banner_image_url": null,
+      "categories": [],
+      "coingecko_coin_id": null,
+      "decimals": 6,
+      "description": null,
+      "developer_address": "FaBGrHWjcJ8vKnbgUtsdpZjvF7YAAajtQTWmmEHiKtQr",
+      "developer_holding_percentage": "0.0",
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": "no",
+      "gt_category_ids": [],
+      "gt_score": 71.94805194805195,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 78.75,
+        "info": 60.0,
+        "pool": 54.286,
+        "transaction": 100.0
+      },
+      "gt_verified": false,
+      "holders": {
+        "count": 3084,
+        "distribution_percentage": {
+          "11_20": "11.7731",
+          "21_40": "11.3269",
+          "rest": "48.945",
+          "top_10": "27.955"
+        },
+        "last_updated": "2026-12-08T01:58:22Z"
+      },
+      "image": {
+        "large": "https://assets.geckoterminal.com/hy8q2ngz552te3pfs1vaqyv6jk12",
+        "small": "https://assets.geckoterminal.com/u7bw9gnu2o2bl6zpcqi1zs54ygkc",
+        "thumb": "https://assets.geckoterminal.com/slxa02mipijc7fdbz86xeq82oc54"
+      },
+      "image_url": "https://assets.geckoterminal.com/hy8q2ngz552te3pfs1vaqyv6jk12",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": true,
+        "completed_at": "2026-12-07T17:16:30.000Z",
+        "graduation_percentage": 100.0,
+        "migrated_destination_pool_address": "AYzvYWV6Q2pHWs18JRAesCZUzxRp6JVg8WavWbVmk1Gs"
+      },
+      "mint_authority": "no",
+      "name": "Santa Hat",
+      "symbol": "SANTAHAT",
+      "telegram_handle": null,
+      "twitter_handle": "zumpsol/status/2129988344851439644",
+      "websites": [
+        "https://youtu.be/f7aDZ2q0Pto"
+      ],
+      "zora_url": null
+    },
+    "id": "solana_4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru",
+    "type": "token"
+  }
+}

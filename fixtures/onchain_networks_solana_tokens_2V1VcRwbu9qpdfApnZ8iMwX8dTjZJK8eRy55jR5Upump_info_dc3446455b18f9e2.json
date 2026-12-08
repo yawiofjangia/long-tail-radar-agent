@@ -1,0 +1,69 @@
+{
+  "_captured_at": "2026-12-08T01:58:19Z",
+  "_endpoint": "/onchain/networks/solana/tokens/2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
+      "banner_image_url": null,
+      "categories": [
+        "Pump Fun"
+      ],
+      "coingecko_coin_id": "blip",
+      "decimals": 6,
+      "description": "Blip is the neo bank built for Solana people. It started with a simple itch: why can't SOL just be spent like money? Blip lets members load a debit card from their own wallet and tap to pay with Apple Pay or Google Pay, and there is no monthly fee, ever.\n\nAround that card grew a loud, friendly crowd of 149K members who treat Blip like a clubhouse, not a product. The $BLIP token is the community's badge and its voice. It sits at the center of the culture, the memes, the giveaways and the plans to take Solana spending to more people in more places. Fun on the surface, serious about building underneath.",
+      "developer_address": "431SsmebtbeM7ProVpNxBZotY2rvkppCin2sNZ13vEkM",
+      "developer_holding_percentage": "0.0",
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": null,
+      "gt_category_ids": [
+        "pump-fun"
+      ],
+      "gt_score": 64.15584415584415,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 78.75,
+        "info": 100.0,
+        "pool": 25.714,
+        "transaction": 100.0
+      },
+      "gt_verified": true,
+      "holders": {
+        "count": 4126,
+        "distribution_percentage": {
+          "11_20": "7.1885",
+          "21_40": "10.2327",
+          "rest": "58.2732",
+          "top_10": "24.3056"
+        },
+        "last_updated": "2026-12-08T01:55:20Z"
+      },
+      "image": {
+        "large": "https://coin-images.coingecko.com/coins/images/102180560/large/Blip.png?1796628674",
+        "small": "https://coin-images.coingecko.com/coins/images/102180560/small/Blip.png?1796628674",
+        "thumb": "https://coin-images.coingecko.com/coins/images/102180560/thumb/Blip.png?1796628674"
+      },
+      "image_url": "https://coin-images.coingecko.com/coins/images/102180560/large/Blip.png?1796628674",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": true,
+        "completed_at": "2026-12-06T12:26:43.000Z",
+        "graduation_percentage": 100.0,
+        "migrated_destination_pool_address": "2SsqUyn6b56CVFYPuntD7Yjz9XMZVVjEq6CFySjof46c"
+      },
+      "mint_authority": null,
+      "name": "Blip",
+      "symbol": "Blip",
+      "telegram_handle": null,
+      "twitter_handle": "Blip_Cards",
+      "websites": [
+        "https://blipcards.app"
+      ],
+      "zora_url": null
+    },
+    "id": "solana_2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
+    "type": "token"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_captured_at": "2026-12-08T01:58:33Z",
+  "_endpoint": "/onchain/networks/solana/tokens/GgBGndvegRhFW4M7Td5BtyyBFf5mKZtrPKCz6AGFYaTB/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "GgBGndvegRhFW4M7Td5BtyyBFf5mKZtrPKCz6AGFYaTB",
+      "banner_image_url": null,
+      "categories": [],
+      "coingecko_coin_id": null,
+      "decimals": 6,
+      "description": null,
+      "developer_address": "EMZyyRcoRjNF92psy9EZo386toxseR4vrL7xN7PztHAd",
+      "developer_holding_percentage": "0.0",
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": "no",
+      "gt_category_ids": [],
+      "gt_score": null,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 0.0,
+        "info": 0.0,
+        "pool": 0.0,
+        "transaction": 0.0
+      },
+      "gt_verified": false,
+      "holders": {
+        "count": null,
+        "distribution_percentage": null,
+        "last_updated": null
+      },
+      "image": {
+        "large": null,
+        "small": null,
+        "thumb": null
+      },
+      "image_url": null,
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": true,
+        "completed_at": "2026-12-08T01:57:55.000Z",
+        "graduation_percentage": 100.0,
+        "migrated_destination_pool_address": "GZaMmS77PVjKeyM72L4fHgNNUnijzwzErJtb14QaoPut"
+      },
+      "mint_authority": "no",
+      "name": "BALLHOG",
+      "symbol": "BALLHOG",
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "websites": [],
+      "zora_url": null
+    },
+    "id": "solana_GgBGndvegRhFW4M7Td5BtyyBFf5mKZtrPKCz6AGFYaTB",
+    "type": "token"
+  }
+}

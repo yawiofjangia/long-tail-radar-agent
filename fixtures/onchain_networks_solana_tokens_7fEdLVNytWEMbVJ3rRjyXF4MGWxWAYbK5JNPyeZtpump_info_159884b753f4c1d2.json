@@ -1,0 +1,62 @@
+{
+  "_captured_at": "2026-12-08T01:58:34Z",
+  "_endpoint": "/onchain/networks/solana/tokens/7fEdLVNytWEMbVJ3rRjyXF4MGWxWAYbK5JNPyeZtpump/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "7fEdLVNytWEMbVJ3rRjyXF4MGWxWAYbK5JNPyeZtpump",
+      "banner_image_url": null,
+      "categories": [
+        "Pump Fun"
+      ],
+      "coingecko_coin_id": null,
+      "decimals": 6,
+      "description": "Too lazy to work. Too broke for Earth. Pepe chose the moon. \ud83d\udc38\ud83d\ude80\ufffd\n",
+      "developer_address": "BVsFmmyW7hiZdP7aPc9jEqmwrKuf5PKqyM2UmDPN9pF",
+      "developer_holding_percentage": "0.0",
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": "no",
+      "gt_category_ids": [
+        "pump-fun"
+      ],
+      "gt_score": null,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 0.0,
+        "info": 0.0,
+        "pool": 0.0,
+        "transaction": 0.0
+      },
+      "gt_verified": false,
+      "holders": {
+        "count": null,
+        "distribution_percentage": null,
+        "last_updated": null
+      },
+      "image": {
+        "large": "https://assets.geckoterminal.com/8b6gwd5hdoki0emgh5gp2wvuaj1c",
+        "small": "https://assets.geckoterminal.com/im2fjc10kb1i819jo3b5dk101jhk",
+        "thumb": "https://assets.geckoterminal.com/uneefiuw20aroziere07qcc1mb3s"
+      },
+      "image_url": "https://assets.geckoterminal.com/8b6gwd5hdoki0emgh5gp2wvuaj1c",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": false,
+        "completed_at": null,
+        "graduation_percentage": 1.44,
+        "migrated_destination_pool_address": null
+      },
+      "mint_authority": "no",
+      "name": "MoonPepe",
+      "symbol": "MPEPE",
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "websites": [],
+      "zora_url": null
+    },
+    "id": "solana_7fEdLVNytWEMbVJ3rRjyXF4MGWxWAYbK5JNPyeZtpump",
+    "type": "token"
+  }
+}

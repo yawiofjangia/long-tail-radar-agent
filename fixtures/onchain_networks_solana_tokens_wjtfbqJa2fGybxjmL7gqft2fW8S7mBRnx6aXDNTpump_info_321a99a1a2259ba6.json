@@ -1,0 +1,71 @@
+{
+  "_captured_at": "2026-12-08T01:58:18Z",
+  "_endpoint": "/onchain/networks/solana/tokens/wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump/info",
+  "_params": {},
+  "data": {
+    "attributes": {
+      "address": "wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump",
+      "banner_image_url": null,
+      "categories": [
+        "Pump Fun",
+        "Inu"
+      ],
+      "coingecko_coin_id": null,
+      "decimals": 6,
+      "description": "Satoshi never left. He put on the hoodie.",
+      "developer_address": "EGGuvXireJ5CVbpBpkAFNFeo3x9yBG16P6ztQGcrYP9n",
+      "developer_holding_percentage": "0.0",
+      "discord_url": null,
+      "farcaster_url": null,
+      "freeze_authority": "no",
+      "gt_category_ids": [
+        "pump-fun",
+        "inu"
+      ],
+      "gt_score": 36.493506493506494,
+      "gt_score_details": {
+        "creation": 0.0,
+        "holders": 61.25,
+        "info": 60.0,
+        "pool": 77.143,
+        "transaction": 100.0
+      },
+      "gt_verified": false,
+      "holders": {
+        "count": 9118,
+        "distribution_percentage": {
+          "11_20": "12.7068",
+          "21_40": "24.7712",
+          "rest": "49.2223",
+          "top_10": "13.2997"
+        },
+        "last_updated": "2026-12-08T01:56:29Z"
+      },
+      "image": {
+        "large": "https://assets.geckoterminal.com/r60oon065rb3ysuwkq1rmjvmh7vq",
+        "small": "https://assets.geckoterminal.com/jobbvjjiuyp10h8cycufsabha8xv",
+        "thumb": "https://assets.geckoterminal.com/pz0revqsfm8iwdt25b8ke85rtqap"
+      },
+      "image_url": "https://assets.geckoterminal.com/r60oon065rb3ysuwkq1rmjvmh7vq",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "launchpad_details": {
+        "completed": true,
+        "completed_at": "2026-12-07T04:47:45.000Z",
+        "graduation_percentage": 100.0,
+        "migrated_destination_pool_address": "EqPDoXhYAgtupSPYUXnGxWyiGNKH1ZiFCVqCDJvQjH9k"
+      },
+      "mint_authority": "no",
+      "name": "Satoshi Inu",
+      "symbol": "SATINU",
+      "telegram_handle": null,
+      "twitter_handle": "satinuz",
+      "websites": [
+        "https://satinuz.space"
+      ],
+      "zora_url": null
+    },
+    "id": "solana_wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump",
+    "type": "token"
+  }
+}

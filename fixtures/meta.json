@@ -1,0 +1,185 @@
+{
+  "captured_at": "2026-12-08T01:58:13Z",
+  "files": {
+    "onchain_networks_solana_tokens_2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump_info_dc3446455b18f9e2": {
+      "captured_at": "2026-12-08T01:58:19Z",
+      "endpoint": "/onchain/networks/solana/tokens/2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump/info",
+      "file": "onchain_networks_solana_tokens_2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump_info_dc3446455b18f9e2.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump_top__dbc927176760d0b1": {
+      "captured_at": "2026-12-08T01:58:20Z",
+      "endpoint": "/onchain/networks/solana/tokens/2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump/top_holders",
+      "file": "onchain_networks_solana_tokens_2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump_top__dbc927176760d0b1.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru_info_e0e7948a5a1cbdc4": {
+      "captured_at": "2026-12-08T01:58:27Z",
+      "endpoint": "/onchain/networks/solana/tokens/4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru/info",
+      "file": "onchain_networks_solana_tokens_4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru_info_e0e7948a5a1cbdc4.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru_top__f7d1d21d4c3d09ec": {
+      "captured_at": "2026-12-08T01:58:28Z",
+      "endpoint": "/onchain/networks/solana/tokens/4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru/top_holders",
+      "file": "onchain_networks_solana_tokens_4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru_top__f7d1d21d4c3d09ec.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8_info_e71355595ebb9af5": {
+      "captured_at": "2026-12-08T01:58:21Z",
+      "endpoint": "/onchain/networks/solana/tokens/6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8/info",
+      "file": "onchain_networks_solana_tokens_6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8_info_e71355595ebb9af5.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8_top__d93dd9f8770f07de": {
+      "captured_at": "2026-12-08T01:58:22Z",
+      "endpoint": "/onchain/networks/solana/tokens/6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8/top_holders",
+      "file": "onchain_networks_solana_tokens_6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8_top__d93dd9f8770f07de.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump_info_0c17a4dca0579399": {
+      "captured_at": "2026-12-08T01:58:31Z",
+      "endpoint": "/onchain/networks/solana/tokens/6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump/info",
+      "file": "onchain_networks_solana_tokens_6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump_info_0c17a4dca0579399.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump_top__b24dcacc75215166": {
+      "captured_at": "2026-12-08T01:58:32Z",
+      "endpoint": "/onchain/networks/solana/tokens/6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump/top_holders",
+      "file": "onchain_networks_solana_tokens_6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump_top__b24dcacc75215166.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_7FBY8qWx8n1mKX7tGc1YZze5beqvDDm4jg6TPJMVs8bH_info_5723ad3973730cfa": {
+      "captured_at": "2026-12-08T01:58:29Z",
+      "endpoint": "/onchain/networks/solana/tokens/7FBY8qWx8n1mKX7tGc1YZze5beqvDDm4jg6TPJMVs8bH/info",
+      "file": "onchain_networks_solana_tokens_7FBY8qWx8n1mKX7tGc1YZze5beqvDDm4jg6TPJMVs8bH_info_5723ad3973730cfa.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_7FBY8qWx8n1mKX7tGc1YZze5beqvDDm4jg6TPJMVs8bH_top__5a05d7e6ef987ba9": {
+      "captured_at": "2026-12-08T01:58:30Z",
+      "endpoint": "/onchain/networks/solana/tokens/7FBY8qWx8n1mKX7tGc1YZze5beqvDDm4jg6TPJMVs8bH/top_holders",
+      "file": "onchain_networks_solana_tokens_7FBY8qWx8n1mKX7tGc1YZze5beqvDDm4jg6TPJMVs8bH_top__5a05d7e6ef987ba9.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_7fEdLVNytWEMbVJ3rRjyXF4MGWxWAYbK5JNPyeZtpump_info_159884b753f4c1d2": {
+      "captured_at": "2026-12-08T01:58:34Z",
+      "endpoint": "/onchain/networks/solana/tokens/7fEdLVNytWEMbVJ3rRjyXF4MGWxWAYbK5JNPyeZtpump/info",
+      "file": "onchain_networks_solana_tokens_7fEdLVNytWEMbVJ3rRjyXF4MGWxWAYbK5JNPyeZtpump_info_159884b753f4c1d2.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_7fEdLVNytWEMbVJ3rRjyXF4MGWxWAYbK5JNPyeZtpump_top__7b247c30f02ee678": {
+      "captured_at": "2026-12-08T01:58:35Z",
+      "endpoint": "/onchain/networks/solana/tokens/7fEdLVNytWEMbVJ3rRjyXF4MGWxWAYbK5JNPyeZtpump/top_holders",
+      "file": "onchain_networks_solana_tokens_7fEdLVNytWEMbVJ3rRjyXF4MGWxWAYbK5JNPyeZtpump_top__7b247c30f02ee678.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH_info_ea2fa7453f32e1a6": {
+      "captured_at": "2026-12-08T01:58:25Z",
+      "endpoint": "/onchain/networks/solana/tokens/CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH/info",
+      "file": "onchain_networks_solana_tokens_CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH_info_ea2fa7453f32e1a6.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH_top__68517fa4c36607cc": {
+      "captured_at": "2026-12-08T01:58:26Z",
+      "endpoint": "/onchain/networks/solana/tokens/CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH/top_holders",
+      "file": "onchain_networks_solana_tokens_CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH_top__68517fa4c36607cc.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump_info_6fbf269ffb603e49": {
+      "captured_at": "2026-12-08T01:58:36Z",
+      "endpoint": "/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/info",
+      "file": "onchain_networks_solana_tokens_EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump_info_6fbf269ffb603e49.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump_top__f4a1e9afbd615bd5": {
+      "captured_at": "2026-12-08T01:58:37Z",
+      "endpoint": "/onchain/networks/solana/tokens/EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump/top_holders",
+      "file": "onchain_networks_solana_tokens_EpUn1hAtKNPrjwsh7uj5G6cAG7kzZRTkJfiJH6r1pump_top__f4a1e9afbd615bd5.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_GgBGndvegRhFW4M7Td5BtyyBFf5mKZtrPKCz6AGFYaTB_info_95affcc72b08af61": {
+      "captured_at": "2026-12-08T01:58:33Z",
+      "endpoint": "/onchain/networks/solana/tokens/GgBGndvegRhFW4M7Td5BtyyBFf5mKZtrPKCz6AGFYaTB/info",
+      "file": "onchain_networks_solana_tokens_GgBGndvegRhFW4M7Td5BtyyBFf5mKZtrPKCz6AGFYaTB_info_95affcc72b08af61.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_GgBGndvegRhFW4M7Td5BtyyBFf5mKZtrPKCz6AGFYaTB_top__e3c94c6a967e1c61": {
+      "captured_at": "2026-12-08T01:58:34Z",
+      "endpoint": "/onchain/networks/solana/tokens/GgBGndvegRhFW4M7Td5BtyyBFf5mKZtrPKCz6AGFYaTB/top_holders",
+      "file": "onchain_networks_solana_tokens_GgBGndvegRhFW4M7Td5BtyyBFf5mKZtrPKCz6AGFYaTB_top__e3c94c6a967e1c61.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_H9e8HcJRFEpa6vHN26PaBj1JtKG5ZRzCSVCk4PPxpump_info_1f6fe601f755b09b": {
+      "captured_at": "2026-12-08T01:58:38Z",
+      "endpoint": "/onchain/networks/solana/tokens/H9e8HcJRFEpa6vHN26PaBj1JtKG5ZRzCSVCk4PPxpump/info",
+      "file": "onchain_networks_solana_tokens_H9e8HcJRFEpa6vHN26PaBj1JtKG5ZRzCSVCk4PPxpump_info_1f6fe601f755b09b.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_H9e8HcJRFEpa6vHN26PaBj1JtKG5ZRzCSVCk4PPxpump_top__a7c66f1f65609a66": {
+      "captured_at": "2026-12-08T01:58:39Z",
+      "endpoint": "/onchain/networks/solana/tokens/H9e8HcJRFEpa6vHN26PaBj1JtKG5ZRzCSVCk4PPxpump/top_holders",
+      "file": "onchain_networks_solana_tokens_H9e8HcJRFEpa6vHN26PaBj1JtKG5ZRzCSVCk4PPxpump_top__a7c66f1f65609a66.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump_info_1210c241782d4425": {
+      "captured_at": "2026-12-08T01:58:23Z",
+      "endpoint": "/onchain/networks/solana/tokens/HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump/info",
+      "file": "onchain_networks_solana_tokens_HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump_info_1210c241782d4425.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump_top__364e593359a1d93d": {
+      "captured_at": "2026-12-08T01:58:24Z",
+      "endpoint": "/onchain/networks/solana/tokens/HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump/top_holders",
+      "file": "onchain_networks_solana_tokens_HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump_top__364e593359a1d93d.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump_info_321a99a1a2259ba6": {
+      "captured_at": "2026-12-08T01:58:18Z",
+      "endpoint": "/onchain/networks/solana/tokens/wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump/info",
+      "file": "onchain_networks_solana_tokens_wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump_info_321a99a1a2259ba6.json",
+      "params": {}
+    },
+    "onchain_networks_solana_tokens_wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump_top_h_7d51ab3e1e18d8ce": {
+      "captured_at": "2026-12-08T01:58:18Z",
+      "endpoint": "/onchain/networks/solana/tokens/wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump/top_holders",
+      "file": "onchain_networks_solana_tokens_wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump_top_h_7d51ab3e1e18d8ce.json",
+      "params": {}
+    },
+    "onchain_networks_solana_trending_pools_p1_edeb2ded0a22bcd9": {
+      "captured_at": "2026-12-08T01:58:17Z",
+      "endpoint": "/onchain/networks/solana/trending_pools",
+      "file": "onchain_networks_solana_trending_pools_p1_edeb2ded0a22bcd9.json",
+      "params": {
+        "page": 1
+      }
+    },
+    "onchain_pools_megafilter_p1_0bf1090630ee6db8": {
+      "captured_at": "2026-12-08T01:58:15Z",
+      "endpoint": "/onchain/pools/megafilter",
+      "file": "onchain_pools_megafilter_p1_0bf1090630ee6db8.json",
+      "params": {
+        "networks": "solana",
+        "page": 1,
+        "sort": "pool_created_at_desc"
+      }
+    },
+    "onchain_pools_megafilter_p1_2b5ee007b4ff607c": {
+      "captured_at": "2026-12-08T01:58:15Z",
+      "endpoint": "/onchain/pools/megafilter",
+      "file": "onchain_pools_megafilter_p1_2b5ee007b4ff607c.json",
+      "params": {
+        "networks": "solana",
+        "page": 1
+      }
+    }
+  },
+  "summary": {
+    "age_skipped": 13,
+    "max_age_days": 14.0,
+    "pages": 1,
+    "pools": 20,
+    "pools_trending": 20,
+    "tokens_enriched": 12,
+    "unique_after_age": 25
+  }
+}
